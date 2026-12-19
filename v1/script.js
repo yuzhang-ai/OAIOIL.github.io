@@ -68,7 +68,7 @@ function dismissLoader() {
     }
     revealHero();
     updateScrollEffects();
-  }, prefersReducedMotion ? 100 : 2550);
+  }, prefersReducedMotion || location.hash === "#portfolio" ? 100 : 2550);
 }
 
 if (document.readyState === "loading") {
@@ -82,10 +82,14 @@ window.setTimeout(dismissLoader, 4000);
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
-    if (!lenis) return;
+    if (!lenis || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const target = document.querySelector(link.getAttribute("href"));
     if (!target) return;
     event.preventDefault();
+    if (target.id === "portfolio" || location.hash === "#portfolio") {
+      history.replaceState(history.state, "", link.hash);
+      target.focus({ preventScroll: true });
+    }
     lenis.scrollTo(target);
   });
 });

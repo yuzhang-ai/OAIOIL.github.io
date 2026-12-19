@@ -7,7 +7,7 @@
   <meta name="description" content="OAIOIL - AI-Augmented Product Manager portfolio" />
   <meta name="site-version" content="2.0" />
   <link rel="canonical" href="https://oaioil.cn/" />
-  <link rel="stylesheet" href="version-switch.css?v=edition-v1" />
+  <link rel="stylesheet" href="version-switch.css?v=works-v1" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-sliced-o-v2.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-sliced-o-v2.svg" />
   <script>
@@ -33,7 +33,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/main.css?v=ai-editor-v1" />
+  <link rel="stylesheet" href="css/main.css?v=works-v1" />
 </head>
 <body data-theme="mint">
   <div class="loader" aria-hidden="true">
@@ -67,6 +67,7 @@
       <img class="brand-symbol" src="assets/logo-sliced-o.svg?v=logo-about-r6" alt="" />
       <strong>OAIOIL</strong>
     </a>
+    <a class="portfolio-shortcut" href="#portfolio">作品集</a>
     <details class="edition-picker">
       <summary aria-label="选择网站版本">Edition <span class="edition-number">02</span><span class="edition-chevron" aria-hidden="true"></span></summary>
       <nav class="edition-menu" aria-label="网站版本">
@@ -209,58 +210,107 @@
       </div>
     </section>
 
-    <section id="portfolio" class="section portfolio-editorial" aria-labelledby="portfolio-title">
+    <section id="portfolio" class="section portfolio-editorial" aria-labelledby="portfolio-title" tabindex="-1">
       <div class="section-title reveal">
-        <p class="eyebrow">SELECTED EXPLORATIONS</p>
         <h2 id="portfolio-title">Selected <em>works.</em></h2>
-        <p>一些从兴趣出发，也在真实问题中生长的作品。</p>
+        <p>逛展廊，看水墨黑洞，在窗边弹一段琴。</p>
       </div>
+
       <div class="portfolio-spread reveal" data-portfolio-spread>
-        <div class="portfolio-plate" aria-hidden="true">
-          <figure class="portfolio-page portfolio-page--melovista is-front" data-portfolio-page="melovista">
-            <img src="assets/portfolio-melovista.webp" alt="MeloVista 钢琴与海景界面截图" loading="lazy" decoding="async" />
-            <figcaption>琴窗 MeloVista</figcaption>
-          </figure>
-          <figure class="portfolio-page portfolio-page--ai portfolio-page--melovista portfolio-page--screenshot is-middle" data-portfolio-page="ai">
-            <img src="assets/portfolio-ai-editor-clean-v1.png" width="1727" height="911" alt="AI 落地页编辑器：左侧组件库、中央页面画布与右侧属性面板" loading="lazy" decoding="async" />
-            <figcaption>AI 落地页 · 统一编辑器</figcaption>
-          </figure>
-          <article class="portfolio-page portfolio-page--skills is-back" data-portfolio-page="skills">
-            <span class="portfolio-page__index">03 / PRACTICE INDEX</span>
-            <p class="portfolio-page__kicker">SKILLS COLLECTION</p>
-            <dl>
-              <div><dt>自建工作流</dt><dd>Codex UI Designer Kit</dd></div>
-              <div><dt>开源扩展</dt><dd>AI Video Transcriber</dd></div>
-              <div><dt>实践应用</dt><dd>会议预约 · 录制查询 · 人工确认</dd></div>
-            </dl>
-          </article>
+        <div class="portfolio-plate">
+          <a class="portfolio-page is-front" data-portfolio-page="style-notion" href="https://yuzhang-ai.github.io/Style-Notion/" target="_blank" rel="noreferrer">
+            <img src="assets/portfolio-style-notion.webp" width="1680" height="870" alt="审美笔记展廊里的包豪斯海报" loading="lazy" decoding="async" />
+            <span>Style Notion <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="portfolio-page is-middle" data-portfolio-page="horizon" href="https://yuzhang-ai.github.io/blackhole-explorer/" target="_blank" rel="noreferrer" inert>
+            <img src="assets/portfolio-horizon.jpg" width="1440" height="810" alt="视界的水墨画法，黑洞的吸积盘悬在远山上方" loading="lazy" decoding="async" />
+            <span>Event Horizon <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="portfolio-page is-back" data-portfolio-page="melovista" href="https://melovista.vercel.app/" target="_blank" rel="noreferrer" inert>
+            <img src="assets/portfolio-melovista.webp?v=coast" width="1440" height="810" alt="琴窗里的海景、熟睡的猫和六个音区的钢琴键盘" loading="lazy" decoding="async" />
+            <span>MeloVista <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="portfolio-page" data-portfolio-page="daily" href="https://yuzhang-ai.github.io/ai-daily/" target="_blank" rel="noreferrer" inert>
+            <img src="assets/portfolio-ai-daily.webp" width="960" height="540" alt="AI 每日简报的往期封面" loading="lazy" decoding="async" />
+            <span>AI Daily Brief <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="portfolio-page" data-portfolio-page="ai" href="assets/portfolio-ai-editor-clean-v1.png" target="_blank" rel="noreferrer" inert>
+            <img src="assets/portfolio-ai-editor-clean-v1.png" width="1727" height="911" alt="AI 落地页原型中的组件库、编辑画布和属性面板" loading="lazy" decoding="async" />
+            <span>Landing Page Editor <span aria-hidden="true">↗</span></span>
+          </a>
         </div>
-        <div class="portfolio-directory">
-          <div class="portfolio-tablist" aria-label="Selected studies">
-            <button class="portfolio-selector is-current" id="portfolio-selector-melovista" type="button" aria-expanded="true" aria-controls="portfolio-melovista" data-portfolio-select="melovista">
-              <span>01</span><strong>MeloVista</strong><i>浏览器钢琴</i>
-            </button>
-            <div class="portfolio-note is-current" id="portfolio-melovista" role="region" aria-labelledby="portfolio-selector-melovista" data-portfolio-note="melovista">
-              <p>把钢琴、场景与练习放进同一个浏览器琴房。探索音乐体验，也把个人兴趣做成可体验的作品。</p>
-              <a href="https://github.com/yuzhang-ai/melovista" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
-              <a href="https://melovista.vercel.app/" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
-            </div>
-            <button class="portfolio-selector" id="portfolio-selector-ai" type="button" aria-expanded="false" aria-controls="portfolio-ai" data-portfolio-select="ai">
-              <span>02</span><strong>AI 落地页探索</strong><i>MVP 探索</i>
-            </button>
-            <div class="portfolio-note" id="portfolio-ai" role="region" aria-labelledby="portfolio-selector-ai" data-portfolio-note="ai" hidden>
-              <p>围绕快速搭建与精细调整，探索需求梳理、统一编辑和 AI 生成之间的协作方式。</p>
-            </div>
-            <button class="portfolio-selector" id="portfolio-selector-skills" type="button" aria-expanded="false" aria-controls="portfolio-skills" data-portfolio-select="skills">
-              <span>03</span><strong>Skills 合集</strong><i>方法与归属</i>
-            </button>
-            <div class="portfolio-note" id="portfolio-skills" role="region" aria-labelledby="portfolio-selector-skills" data-portfolio-note="skills" hidden>
-              <p><b>自建工作流：</b>UI Designer Kit 用于界面实现协作。<br><b>开源扩展：</b>AI Video Transcriber 基于公开上游能力扩展。<br><b>实践应用：</b>会议预约、录制查询和人工确认。</p>
-              <a href="https://github.com/yuzhang-ai/ai-video-transcriber" target="_blank" rel="noreferrer">Transcriber <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/yuzhang-ai/codex-ui-designer-kit" target="_blank" rel="noreferrer">UI Designer Kit <span aria-hidden="true">↗</span></a>
-            </div>
+
+        <div class="portfolio-directory" role="group" aria-label="精选作品目录">
+          <button class="portfolio-selector is-current" id="portfolio-selector-style-notion" type="button" aria-expanded="true" aria-controls="portfolio-style-notion" data-portfolio-select="style-notion">
+            <span>01</span><strong>审美笔记</strong><i>互动展廊</i>
+          </button>
+          <div class="portfolio-note is-current" id="portfolio-style-notion" role="region" aria-labelledby="portfolio-selector-style-notion" data-portfolio-note="style-notion">
+            <p>收藏一张海报之后，我还想弄懂它为什么好看。第一期从包豪斯开始，逛完展廊，试着用几何和色彩做一张自己的海报。</p>
+            <a href="https://yuzhang-ai.github.io/Style-Notion/" target="_blank" rel="noreferrer">走进展廊 <span aria-hidden="true">↗</span></a>
+            <a href="https://yuzhang-ai.github.io/Style-Notion/2026-12-11.html" target="_blank" rel="noreferrer">看包豪斯 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/yuzhang-ai/Style-Notion" target="_blank" rel="noreferrer">源码 <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="portfolio-selector" id="portfolio-selector-horizon" type="button" aria-expanded="false" aria-controls="portfolio-horizon" data-portfolio-select="horizon">
+            <span>02</span><strong>视界</strong><i>实时黑洞渲染</i>
+          </button>
+          <div class="portfolio-note" id="portfolio-horizon" role="region" aria-labelledby="portfolio-selector-horizon" data-portfolio-note="horizon" hidden>
+            <p>同一个黑洞，用油画和水墨来画，会是什么样子？拖动视角，在写实、梵高和水墨之间切换，看光线如何弯成笔触。</p>
+            <a href="https://yuzhang-ai.github.io/blackhole-explorer/" target="_blank" rel="noreferrer">探索黑洞 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/yuzhang-ai/blackhole-explorer" target="_blank" rel="noreferrer">源码 <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="portfolio-selector" id="portfolio-selector-melovista" type="button" aria-expanded="false" aria-controls="portfolio-melovista" data-portfolio-select="melovista">
+            <span>03</span><strong>琴窗</strong><i>浏览器钢琴</i>
+          </button>
+          <div class="portfolio-note" id="portfolio-melovista" role="region" aria-labelledby="portfolio-selector-melovista" data-portfolio-note="melovista" hidden>
+            <p>我把海边、山湖和雨夜都搬进了琴房。用电脑键盘、触屏或 MIDI 弹一段，也可以把窗外换成自己拍的视频。</p>
+            <a href="https://melovista.vercel.app/" target="_blank" rel="noreferrer">试弹一段 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/yuzhang-ai/melovista" target="_blank" rel="noreferrer">源码 <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="portfolio-selector" id="portfolio-selector-daily" type="button" aria-expanded="false" aria-controls="portfolio-daily" data-portfolio-select="daily">
+            <span>04</span><strong>AI 每日简报</strong><i>行业观察</i>
+          </button>
+          <div class="portfolio-note" id="portfolio-daily" role="region" aria-labelledby="portfolio-selector-daily" data-portfolio-note="daily" hidden>
+            <p>如果今天只读三条 AI 新闻，哪三条值得看？AI 先收集、去重，我再核对来源，挑出要闻和值得一试的开源项目。</p>
+            <a href="https://yuzhang-ai.github.io/ai-daily/" target="_blank" rel="noreferrer">阅读简报 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/yuzhang-ai/ai-daily" target="_blank" rel="noreferrer">查看工作流 <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="portfolio-selector" id="portfolio-selector-ai" type="button" aria-expanded="false" aria-controls="portfolio-ai" data-portfolio-select="ai">
+            <span>05</span><strong>AI 落地页探索</strong><i>编辑器原型</i>
+          </button>
+          <div class="portfolio-note" id="portfolio-ai" role="region" aria-labelledby="portfolio-selector-ai" data-portfolio-note="ai" hidden>
+            <p>AI 搭好第一版页面后，怎么继续改细节？我和 AI 一起迭代编辑器原型，让人能在同一张画布上改文案、换组件、调布局。</p>
+            <a href="assets/portfolio-ai-editor-clean-v1.png" target="_blank" rel="noreferrer">查看原型大图 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+      </div>
+
+      <div class="portfolio-tools reveal">
+        <div class="portfolio-tools-heading">
+          <h3>创作与开发工具</h3>
+          <a href="https://github.com/yuzhang-ai?tab=repositories" target="_blank" rel="noreferrer">全部 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul>
+          <li>
+            <a href="https://github.com/yuzhang-ai/web-animation-skill" target="_blank" rel="noreferrer">Web Animation Skill <span aria-hidden="true">↗</span></a>
+            <p>对照<a href="https://yuzhang-ai.github.io/web-animation-skill/templates.html" target="_blank" rel="noreferrer">动效示例</a>挑选节奏和缓动，把代码和参数交给编程助手。</p>
+          </li>
+          <li>
+            <a href="https://github.com/yuzhang-ai/codex-ui-designer-kit" target="_blank" rel="noreferrer">Codex UI Designer Kit <span aria-hidden="true">↗</span></a>
+            <p>从想法或粗略原型出发，和 Codex 一起梳理页面布局、交互和验收细节。</p>
+          </li>
+          <li>
+            <a href="https://github.com/yuzhang-ai/rea-video-max" target="_blank" rel="noreferrer">rea-video-max <span aria-hidden="true">↗</span></a>
+            <p>基于 rea-video 扩展，逐帧拆解视频的镜头和节奏，也能对比同一账号的多条作品。</p>
+          </li>
+          <li>
+            <a href="https://github.com/yuzhang-ai/ai-video-transcriber" target="_blank" rel="noreferrer">AI Video Transcriber <span aria-hidden="true">↗</span></a>
+            <p>在开源转写工具上扩展长视频处理，生成带时间戳的逐字稿和字幕，方便回听核对。</p>
+          </li>
+          <li>
+            <a href="https://github.com/yuzhang-ai/harness" target="_blank" rel="noreferrer">鲸码 WhaleCode <span aria-hidden="true">↗</span></a>
+            <p>在本地审阅 DeepSeek 提出的代码修改，确认后再写入，随时查看验证记录。</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -475,12 +525,12 @@
   <script src="js/core.js?v=opening-v1"></script>
   <script src="js/scroll-effects.js?v=sculpture-r7"></script>
   <script src="js/reveal.js?v=scenes-v1"></script>
-  <script src="js/smooth-scroll.js?v=explore-slow-r1"></script>
+  <script src="js/smooth-scroll.js?v=works-v1"></script>
   <script src="js/loader.js?v=opening-v1"></script>
   <script src="js/canvas-fields.js?v=about-material-v3"></script>
     <script src="js/about-keywords.js?v=editorial-v2"></script>
     <script src="js/about-material.js?v=editorial-v2"></script>
-    <script src="js/editorial-portfolio.js?v=mobile-v1"></script>
+    <script src="js/editorial-portfolio.js?v=works-v1"></script>
     <script src="js/capability-carousel.js?v=refinement-v5"></script>
   <script src="js/theme-dock.js"></script>
   <script src="js/edition-picker.js?v=edition-v1"></script>

@@ -39,12 +39,16 @@
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
-      if (!app.lenis) return;
+      if (!app.lenis || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
       const target = document.querySelector(link.getAttribute("href"));
       if (!target) return;
 
       event.preventDefault();
+      if (target.id === "portfolio" || location.hash === "#portfolio") {
+        history.replaceState(history.state, "", link.hash);
+        target.focus({ preventScroll: true });
+      }
       if (link.classList.contains("hero-explore")) {
         app.lenis.scrollTo(target, {
           duration: 2.4,

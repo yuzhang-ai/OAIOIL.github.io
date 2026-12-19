@@ -1,28 +1,69 @@
-/* Compact gallery: contain page travel above the independently readable directory. */
+/* Keep the cover and directory together on smaller screens. */
 @media (max-width: 900px) {
-  #portfolio .portfolio-plate {
-    overflow: hidden;
-    isolation: isolate;
-    border-radius: 12px;
-    min-height: clamp(350px, 76vw, 440px);
-    transform: none !important;
-    transition: opacity 450ms ease;
+  #portfolio {
+    --portfolio-width: 42rem;
+    padding-top: 5.75rem;
   }
-  #portfolio .portfolio-directory { position: relative; z-index: 1; }
+
+  #portfolio .section-title { margin-bottom: 1.75rem; }
+  .portfolio-spread { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
+  .portfolio-plate {
+    position: relative;
+    top: auto;
+    aspect-ratio: 1.48;
+    overflow: hidden;
+    clip-path: none;
+    border-radius: var(--portfolio-radius, 12px);
+    transform: none !important;
+  }
+
   #portfolio .portfolio-page {
     transition: transform 320ms cubic-bezier(.22,.78,.2,1), opacity 240ms ease;
-    will-change: auto;
     box-shadow: none;
   }
-  #portfolio .portfolio-page.is-middle,
-  #portfolio .portfolio-page.is-back { transform: translate3d(0,12px,0); opacity: 0; pointer-events: none; }
-  #portfolio .portfolio-page.is-front { transform: none; opacity: 1; }
-  #portfolio .portfolio-page.is-outgoing { transform: translate3d(0,-16px,0) !important; opacity: 0; }
-  #portfolio .portfolio-page.is-rising { transform: translate3d(0,16px,0) !important; opacity: 0; }
-  #portfolio .portfolio-page.is-rising.is-returning { transform: translate3d(0,0,0) !important; opacity: 1; }
-  #portfolio .portfolio-page.is-resetting { transition: none !important; }
-  #portfolio .portfolio-note { overflow-wrap: anywhere; }
+
+  .portfolio-page > span { min-height: 2.25rem; font-size: .7rem; }
+  .portfolio-page:not(.is-front) { transform: translate3d(0,12px,0); opacity: 0; }
+  .portfolio-page.is-front { transform: none; opacity: 1; }
+  .portfolio-page.is-outgoing { transform: translate3d(0,-16px,0); opacity: 0; }
+  .portfolio-page.is-rising { transform: translate3d(0,16px,0); opacity: 0; }
+  .portfolio-page.is-rising.is-returning { transform: none; opacity: 1; }
+  #portfolio .portfolio-page.is-resetting { transition: none; }
+  #portfolio .portfolio-page:focus-visible { outline-offset: -3px; }
+
+  .portfolio-selector { min-height: 3.15rem; padding-block: .65rem; grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+  .portfolio-selector.is-current { padding-left: .35rem; }
+  .portfolio-note { padding: .65rem 0 .5rem 2.15rem; font-size: .91rem; }
+  .portfolio-note p { margin-bottom: 0; }
+  .portfolio-note a { margin-right: .85rem; min-height: 2.75rem; }
+  .portfolio-tools { grid-template-columns: 1fr; margin-top: 3.5rem; gap: 0; }
+  .portfolio-tools-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .85rem 0; }
+  .portfolio-tools h3 { margin: 0; }
+  .portfolio-tools-heading a { margin: 0; }
+  .portfolio-tools ul { border-top: 1px solid var(--portfolio-rule); }
 }
+
+@media (max-width: 600px) {
+  #portfolio .section-title { margin-bottom: 1.5rem; }
+  .portfolio-spread { gap: 1.15rem; }
+  .portfolio-selector { min-height: 2.9rem; padding-block: .55rem; }
+  .portfolio-selector strong,
+  .portfolio-tools h3 { font-size: 1.16rem; }
+  .portfolio-selector i { font-size: .71rem; }
+  .portfolio-tools li { grid-template-columns: 1fr; gap: 0; padding: .35rem 0 1rem; }
+  .portfolio-tools li > a { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 2.75rem; }
+  .portfolio-tools-heading a { font-size: .78rem; min-height: 2.75rem; }
+  .portfolio-tools p { font-size: .88rem; }
+}
+
+@media (max-width: 370px) {
+  .portfolio-note { padding-left: .2rem; }
+  .portfolio-selector strong, .portfolio-tools h3 { font-size: 1.06rem; }
+  .portfolio-selector { column-gap: .4rem; }
+  .portfolio-note a { margin-right: .6rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #portfolio .portfolio-page { transition: none; }
+  #portfolio > .reveal { opacity: 1; transform: none; transition: none; }
 }

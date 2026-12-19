@@ -8,18 +8,12 @@
 }
 .orbit-card p,
 .tool-card p:last-of-type,
-.portfolio-note,
 .stack-desc { color: #51493f; }
 .orbit-card[aria-current="true"] {
   border-color: #e5bb67;
 }
-.portfolio-selector.is-current,
-.portfolio-selector.is-current i,
-.portfolio-selector.is-current span { color: #835b27; }
 .tool-card:hover { border-color: #e8bd65; }
 .tool-group-label { text-align: center; }
-.portfolio-page.is-middle { transform: translate3d(-1.8rem, -1rem, 0) rotate(-.7deg); }
-.portfolio-page.is-back { transform: translate3d(-3.6rem, -2rem, 0) rotate(-1.4deg); }
 
 /* Frosted glass is local to capabilities, not a new page-wide material. */
 .carousel-shell {
@@ -51,15 +45,13 @@
 }
 @media (max-width: 900px) {
   .capability-orbit { gap: 1.75rem; }
-  .portfolio-page.is-middle { transform: translate3d(-1rem, -.65rem, 0) rotate(-.7deg); }
-  .portfolio-page.is-back { transform: translate3d(-2rem, -1.3rem, 0) rotate(-1.4deg); }
 }
 .portfolio-editorial::before {
   mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
   -webkit-mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
-  .orbit-card, .portfolio-page, .portfolio-note, .portfolio-selector {
+  .orbit-card {
     transition: none !important;
     animation: none !important;
   }

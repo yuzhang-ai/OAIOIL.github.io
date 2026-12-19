@@ -844,6 +844,43 @@ button {
   transform: translateX(0);
 }
 
+.portfolio-editorial {
+  z-index: 4;
+  --portfolio-display: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --portfolio-weight: 600;
+  --portfolio-ink: var(--ink);
+  --portfolio-subtle: #53565a;
+  --portfolio-accent: #ad390e;
+  --portfolio-rule: rgba(21, 22, 28, 0.16);
+  --portfolio-radius: var(--radius-md);
+}
+
+.portfolio-editorial .portfolio-page {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(44, 50, 64, 0.09);
+}
+
+.portfolio-editorial .portfolio-selector.is-current strong {
+  color: var(--ink);
+}
+
+.portfolio-editorial .portfolio-selector.is-current {
+  box-shadow: inset 3px 0 var(--coral);
+}
+
+.portfolio-editorial .section-title > p:last-child {
+  font-size: clamp(0.94rem, 1.35vw, 1.16rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .portfolio-editorial .section-title h2 {
+    font-size: 8.2vw;
+    line-height: 1.1;
+  }
+}
+
 .section--cinematic {
   z-index: 4;
   isolation: isolate;

@@ -2,6 +2,27 @@
   const spread = document.querySelector("[data-portfolio-spread]");
   if (!spread) return;
 
+  const section = spread.closest("#portfolio");
+  const sectionTop = () => section.getBoundingClientRect().top + window.scrollY;
+  let previousTop = sectionTop();
+
+  // Both editions disable automatic scroll restoration on reload.
+  if (location.hash === "#portfolio") {
+    requestAnimationFrame(() => {
+      if (window.scrollY === 0 && location.hash === "#portfolio") {
+        section.scrollIntoView({ behavior: "instant" });
+      }
+    });
+  }
+
+  // The opening and About section change height on rotation. Keep the deep link
+  // aligned only if the visitor has not scrolled away from its starting point.
+  window.addEventListener("resize", () => {
+    const atStart = location.hash === "#portfolio" && Math.abs(window.scrollY - previousTop) < 2;
+    previousTop = sectionTop();
+    if (atStart) section.scrollIntoView({ behavior: "instant" });
+  });
+
   const selectors = Array.from(spread.querySelectorAll("[data-portfolio-select]"));
   const pages = Array.from(spread.querySelectorAll("[data-portfolio-page]"));
   const notes = Array.from(spread.querySelectorAll("[data-portfolio-note]"));
@@ -81,8 +102,14 @@
 
   function renderStack() {
     const states = ["is-front", "is-middle", "is-back"];
-    pages.forEach((page) => page.classList.remove(...states));
-    pageOrder.forEach((id, index) => pageById.get(id)?.classList.add(states[index]));
+    // Only the three sheets on top are painted. The rest stay out of the tab order.
+    pages.forEach((page) => {
+      page.classList.remove(...states);
+      page.inert = page.dataset.portfolioPage !== pageOrder[0];
+    });
+    pageOrder.slice(0, states.length).forEach((id, index) => {
+      pageById.get(id).classList.add(states[index]);
+    });
   }
 
   function nextOrder(id, reverse) {
@@ -108,22 +135,19 @@
     requestAnimationFrame(() => outgoing?.classList.remove("is-resetting"));
     isAnimating = false;
 
-    if (latestIntent && latestIntent !== pageOrder[0]) {
-      const nextId = latestIntent;
-      latestIntent = null;
-      transitionTo(nextId);
-    }
+    const nextId = latestIntent;
+    latestIntent = null;
+    if (nextId && nextId !== pageOrder[0]) transitionTo(nextId);
   }
 
   function transitionTo(id) {
     if (!pageById.has(id)) return;
-    latestIntent = id;
-    if (isAnimating) return;
-    updateAccordion(id);
-    if (id === pageOrder[0]) {
-      latestIntent = null;
+    if (isAnimating) {
+      latestIntent = id;
       return;
     }
+    if (id === pageOrder[0]) return;
+    updateAccordion(id);
 
     const outgoingId = pageOrder[0];
     const outgoing = pageById.get(outgoingId);
@@ -136,6 +160,7 @@
     }
 
     isAnimating = true;
+    outgoing.inert = true;
     const incoming = pageById.get(id);
     arrivingPage = incoming;
     arrivingPage?.addEventListener("transitionend", onPageArrived);
@@ -153,7 +178,7 @@
       }
       renderStack();
     }, compact.matches ? 20 : 100);
-    // Both directions start promotion after100ms; never truncate its750ms travel.
+    // Fall back if the viewport or visibility changes before transitionend.
     transitionTimer = window.setTimeout(finishTransition, compact.matches ? 450 : 1050);
   }
 

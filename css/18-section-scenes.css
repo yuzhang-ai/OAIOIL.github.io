@@ -1,16 +1,11 @@
 /* Three material families. No overrides of orbit/stack/magnetic JS transforms. */
-#portfolio .portfolio-page--screenshot { padding: 0; align-content: stretch; grid-template-rows: minmax(0, 1fr) auto; }
 #portfolio .portfolio-page {
   border-color: rgba(112, 95, 68, .18);
   background-color: #fcfaf5;
   box-shadow: 0 2px 0 #e4ded2, 0 4px 0 #faf8f1, 0 18px 38px rgba(65, 51, 31, .12);
-}
-#portfolio .portfolio-page {
   background-image: linear-gradient(95deg, rgba(117,100,75,.09), transparent 5%, rgba(255,255,255,.58) 52%, transparent), url('../assets/paper-editorial-v1.webp');
   background-size: cover;
 }
-#portfolio .portfolio-page figcaption { background: transparent; border-top-color: rgba(112,95,68,.18); }
-#portfolio .portfolio-page--melovista img { box-shadow: 0 0 0 1px rgba(90,75,49,.16), 0 2px 5px rgba(65,51,31,.12); }
 #work .stack-card {
   border: 1px solid #d9d1c2;
   border-left: 4px solid #b79d72;

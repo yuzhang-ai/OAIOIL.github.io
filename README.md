@@ -24,7 +24,7 @@
 | --- | --- |
 | **Opening / Hero** | 雕塑开场、切片 O 标识、手写签名与滚动叙事 |
 | **About me** | OAIOIL 六个字母对应的个人关键词与可探索的鎏金材质 |
-| **Selected works** | 画册式作品跨页：琴窗 MeloVista、AI 落地页探索、Skills 合集 |
+| **Selected works** | 审美笔记、视界、琴窗、AI 每日简报、落地页原型，以及五个创作与开发工具 |
 | **What I can do** | 旋转卡片中的产品探索、体验设计、Agent 与工作流能力 |
 | **What I have done** | 从具体问题出发的项目实践与核心经历 |
 | **Collaborators** | 我与 AI、设计和协作工具之间的分工 |
@@ -38,9 +38,21 @@
 
 ## 作品入口
 
-- [琴窗 MeloVista](https://github.com/yuzhang-ai/melovista) — 一扇窗，一架琴；把音乐兴趣做成可体验的浏览器琴房。
-- **AI 落地页探索** — 围绕需求梳理、统一编辑和 AI 生成的协作方式，展示编辑器截图与探索方向。
-- **Skills 合集** — 工作与个人实践中的工具、方法与复用尝试；具体内容见[个站作品区](https://oaioil.cn/#portfolio)。
+从[雕塑版](https://oaioil.cn/#portfolio)或[经典版](https://oaioil.cn/v1/#portfolio)的页头选择「作品集」，可以翻阅同一组作品。
+
+| 作品 | 可以试试 | 项目 |
+| --- | --- | --- |
+| [审美笔记](https://yuzhang-ai.github.io/Style-Notion/) | 走进展廊，在[包豪斯工坊](https://yuzhang-ai.github.io/Style-Notion/2026-12-11.html)做一张海报 | [源码](https://github.com/yuzhang-ai/Style-Notion) |
+| [视界](https://yuzhang-ai.github.io/blackhole-explorer/) | 旋转视角，用写实、梵高和水墨三种画法看同一个黑洞 | [源码](https://github.com/yuzhang-ai/blackhole-explorer) |
+| [琴窗 MeloVista](https://melovista.vercel.app/) | 选一扇窗景，用键盘、触屏或 MIDI 弹一段琴 | [源码](https://github.com/yuzhang-ai/melovista) |
+| [AI 每日简报](https://yuzhang-ai.github.io/ai-daily/) | 读三条要闻，浏览当期的开源项目 | [工作流](https://github.com/yuzhang-ai/ai-daily) |
+| AI 落地页探索 | 查看 AI 生成后如何继续手动编辑页面 | [原型截图](assets/portfolio-ai-editor-clean-v1.png) |
+
+### 创作与开发工具
+
+- [Web Animation Skill](https://github.com/yuzhang-ai/web-animation-skill) 提供[在线动效示例](https://yuzhang-ai.github.io/web-animation-skill/templates.html)。[Codex UI Designer Kit](https://github.com/yuzhang-ai/codex-ui-designer-kit) 帮助梳理页面层级、交互和验收细节。
+- [rea-video-max](https://github.com/yuzhang-ai/rea-video-max) 基于 [rea-video](https://github.com/JuneYaooo/rea-video) 扩展，用来逐帧拆解视频。[AI Video Transcriber](https://github.com/yuzhang-ai/ai-video-transcriber) 扩展了[上游转写工具](https://github.com/imlewc/video-to-subtitle-summary-skill)，可以生成长视频逐字稿和字幕。
+- [鲸码 WhaleCode](https://github.com/yuzhang-ai/harness) 是面向 DeepSeek 的本地编程助手，可预览代码修改并在确认后写入。
 
 ## 本地运行
 
@@ -64,7 +76,7 @@ assets/          雕塑、签名、作品图与材质资源
 vendor/          本地第三方依赖
 scripts/         静态及模拟生命周期检查
 docs/assets/     仓库展示图片
-v1/              经典版归档
+v1/              经典版页面与专属样式
 ```
 
 使用 Three.js 增强局部材质效果，Lenis 处理平滑滚动；页面内容不依赖后端服务。
@@ -76,7 +88,9 @@ node scripts/check-editorial.cjs
 node scripts/check-opening.cjs
 ```
 
-这些检查覆盖静态结构和模拟生命周期，不替代浏览器中的视觉、触控、性能与真实设备验收。
+这些检查覆盖两版作品内容的一致性、资源引用、交互脚本语法和开场的模拟生命周期。视觉、触控和外链需要另行检查。
+
+维护作品时，先修改根目录 `index.html` 中的 `#portfolio`。检查经典版有无独立改动后，运行 `node scripts/check-editorial.cjs --sync-portfolio`，只同步 `v1/index.html` 中的作品区并转换资源相对路径。两版都保留静态 HTML，预览和发布无需构建。
 
 ## 版本与发布
 

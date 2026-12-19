@@ -1,4 +1,27 @@
 /* Shared navigation independent of either site's scripts and theme. */
+.site-header .portfolio-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--ink);
+  font: 500 .88rem/1.5 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.site-header .portfolio-shortcut:hover { text-decoration: underline; text-underline-offset: .45em; }
+.site-header .portfolio-shortcut:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.opening-pending .portfolio-shortcut, body.is-opening .portfolio-shortcut { visibility: hidden; }
+@media (max-width: 480px) {
+  .site-header:has(.portfolio-shortcut) { gap: .6rem; padding-inline: 1rem; }
+  .site-header .portfolio-shortcut { font-size: .8rem; }
+}
+@media (max-width: 360px) {
+  .site-header:has(.portfolio-shortcut) .brand-mark { gap: .35rem; padding-inline: 0; }
+  .site-header .edition-picker summary { gap: .4rem; font-size: .8rem; }
+}
 /* V2 edition selector. Legacy link rules below remain available to the archive. */
 .edition-picker { position: relative; color: #44382a; pointer-events: auto; }
 .edition-picker summary {
